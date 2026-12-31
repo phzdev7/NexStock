@@ -16,10 +16,8 @@
 
 ## 🖥️ Preview
 
-<!-- ADICIONE A IMAGEM DO MENU PRINCIPAL AQUI -->
-
 <p align="center">
-  <img src=""C:\Users\phrri\OneDrive\Imagens\Screenshots\Captura de tela 2026-12-31 181120.png" />
+  <img src="assets/preview.png" alt="Preview do sistema NexStock" width="800" />
 </p>
 
 ---
@@ -65,6 +63,9 @@ Desenvolvido como projeto prático de aprendizado em desenvolvimento de software
 ```text
 NexStock/
 │
+├── assets/
+│   └── preview.png
+│
 ├── database/
 │   └── connection.py
 │
@@ -88,101 +89,3 @@ NexStock/
 ├── requirements.txt
 ├── testar_conexao.py
 └── README.md
-```
-
-## ⚙️ Configuração e execução
-
-### 1. Clone o repositório
-
-```bash
-git clone https://github.com/phzdev7/NexStock.git
-```
-
-### 2. Entre na pasta
-
-```bash
-cd NexStock
-```
-
-### 3. Crie o ambiente virtual
-
-```bash
-python -m venv .venv
-```
-
-### 4. Ative o ambiente virtual
-
-Windows PowerShell:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-Git Bash:
-
-```bash
-source .venv/Scripts/activate
-```
-
-### 5. Instale as dependências
-
-```bash
-pip install -r requirements.txt
-```
-
-### 6. Configure o banco de dados
-
-Execute o script `sql/database.sql` no MySQL.
-
-Crie um arquivo `.env` na raiz do projeto:
-
-```env
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=sua_senha
-DB_NAME=stockmanager_db
-```
-
-### 7. Execute o sistema
-
-```bash
-python main.py
-```
-
-## 🔐 Segurança
-
-As credenciais do banco de dados são armazenadas em variáveis de ambiente utilizando `python-dotenv`.
-
-O arquivo `.env` não deve ser enviado ao GitHub.
-
-## 📚 Objetivos de desenvolvimento
-
-- [x] Estrutura inicial do projeto.
-- [x] Configuração da conexão com MySQL.
-- [x] Modelo de produto.
-- [x] Implementação inicial do cadastro de produtos.
-- [ ] Consulta de produtos.
-- [ ] Atualização de produtos.
-- [ ] Exclusão de produtos.
-- [ ] Integração completa com a interface gráfica.
-- [ ] Controle de entradas e saídas.
-- [ ] Dashboard com indicadores.
-- [ ] Relatórios de estoque.
-
-## 👨‍💻 Desenvolvedor
-
-**Paulo Henrique**
-
-Estudante de programação com interesse em desenvolvimento de software, Python, inteligência artificial e soluções tecnológicas.
-
-<p>
-  <a href="https://github.com/phzdev7">
-    <img src="https://img.shields.io/badge/GitHub-phzdev7-181717?style=for-the-badge&logo=github" />
-  </a>
-</p>
-
----
-
-<p align="center">
-  Desenvolvido por Paulo Henrique | NexStock
-</p>
