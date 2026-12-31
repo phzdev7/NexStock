@@ -1,4 +1,5 @@
 # 📦 NexStock
+
 ### Sistema Inteligente de Controle de Estoque
 
 <p align="center">
@@ -17,35 +18,34 @@
 ## 🖥️ Preview
 
 <p align="center">
-  <img src="assets/preview.png" alt="Preview do sistema NexStock" width="800" />
+  <img src="docs/images/nexstock-preview.png" width="850" alt="Interface principal do NexStock" />
 </p>
-
----
 
 ## 📌 Sobre o projeto
 
 O **NexStock** é um sistema desktop de controle de estoque desenvolvido em Python, com integração ao banco de dados MySQL e interface gráfica construída com Tkinter.
 
-O projeto tem como objetivo oferecer uma solução organizada para o gerenciamento de produtos, permitindo controlar informações essenciais de estoque de maneira simples e eficiente.
+O objetivo é desenvolver uma solução prática para o gerenciamento de produtos, permitindo organizar informações, acompanhar quantidades e facilitar o controle de estoque.
 
-Desenvolvido como projeto prático de aprendizado em desenvolvimento de software, programação orientada a objetos e integração com bancos de dados.
+O projeto também tem como propósito aplicar conceitos de programação orientada a objetos, arquitetura de software, integração com banco de dados e desenvolvimento de interfaces gráficas.
 
 ## 🚀 Funcionalidades
 
 ### Gerenciamento de produtos
-- Cadastro de produtos.
-- Consulta de produtos.
-- Edição de informações.
-- Exclusão de produtos.
+- [x] Cadastro inicial de produtos.
+- [ ] Consulta de produtos.
+- [ ] Edição de informações.
+- [ ] Exclusão de produtos.
 
 ### Controle de estoque
-- Gerenciamento de quantidades.
-- Definição de estoque mínimo.
-- Organização por categorias.
-- Controle de preços de custo e venda.
-- Registro de validade dos produtos.
+- [ ] Gerenciamento de quantidades.
+- [ ] Definição de estoque mínimo.
+- [ ] Organização por categorias.
+- [ ] Controle de preços de custo e venda.
+- [ ] Registro de validade dos produtos.
+- [ ] Controle de entradas e saídas.
 
-*Funcionalidades planejadas ou em desenvolvimento serão implementadas gradualmente.*
+*As funcionalidades serão implementadas gradualmente durante o desenvolvimento.*
 
 ## 🛠️ Tecnologias utilizadas
 
@@ -62,9 +62,6 @@ Desenvolvido como projeto prático de aprendizado em desenvolvimento de software
 
 ```text
 NexStock/
-│
-├── assets/
-│   └── preview.png
 │
 ├── database/
 │   └── connection.py
@@ -83,9 +80,111 @@ NexStock/
 ├── sql/
 │   └── database.sql
 │
+├── docs/
+│   └── images/
+│       └── nexstock-preview.png
+│
 ├── .env
 ├── .gitignore
 ├── main.py
 ├── requirements.txt
-├── testar_conexao.py
-└── README.md
+├── README.md
+└── testar_conexao.py
+```
+
+## ⚙️ Configuração e execução
+
+### 1. Clone o repositório
+
+```bash
+git clone https://github.com/phzdev7/NexStock.git
+```
+
+### 2. Entre na pasta
+
+```bash
+cd NexStock
+```
+
+### 3. Crie o ambiente virtual
+
+```bash
+python -m venv .venv
+```
+
+### 4. Ative o ambiente virtual
+
+**Windows PowerShell:**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**Git Bash:**
+
+```bash
+source .venv/Scripts/activate
+```
+
+### 5. Instale as dependências
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Configure o banco de dados
+
+Execute o script `sql/database.sql` no MySQL.
+
+Crie um arquivo `.env` na raiz do projeto:
+
+```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=sua_senha
+DB_NAME=stockmanager_db
+```
+
+### 7. Execute o sistema
+
+```bash
+python main.py
+```
+
+## 🔐 Segurança
+
+As credenciais de conexão com o banco de dados são armazenadas em variáveis de ambiente utilizando `python-dotenv`.
+
+O arquivo `.env` está incluído no `.gitignore` e não deve ser enviado ao GitHub.
+
+## 📚 Roadmap
+
+- [x] Estrutura inicial do projeto.
+- [x] Configuração da conexão com MySQL.
+- [x] Modelo de produto.
+- [x] Implementação inicial do cadastro de produtos.
+- [ ] Consulta de produtos.
+- [ ] Atualização de produtos.
+- [ ] Exclusão de produtos.
+- [ ] Integração completa com a interface gráfica.
+- [ ] Controle de entradas e saídas.
+- [ ] Dashboard com indicadores.
+- [ ] Relatórios de estoque.
+
+## 👨‍💻 Desenvolvedor
+
+**Paulo Henrique**
+
+Estudante de programação interessado em desenvolvimento de software, Python, inteligência artificial e criação de soluções tecnológicas.
+
+<p>
+  <a href="https://github.com/phzdev7">
+    <img src="https://img.shields.io/badge/GitHub-phzdev7-181717?style=for-the-badge&logo=github" />
+  </a>
+</p>
+
+---
+
+<p align="center">
+  Desenvolvido por Paulo Henrique | NexStock
+</p>
