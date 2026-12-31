@@ -19,7 +19,7 @@
 <!-- ADICIONE A IMAGEM DO MENU PRINCIPAL AQUI -->
 
 <p align="center">
-  <img src="docs/images/nexstock-preview.png" width="850" alt="Interface principal do NexStock" />
+  <img src=""C:\Users\phrri\OneDrive\Imagens\Screenshots\Captura de tela 2026-12-31 181120.png" />
 </p>
 
 ---
