@@ -18,7 +18,7 @@
 ## 🖥️ Preview
 
 <p align="center">
-  <img src="docs/images/nexstock-preview.png" width="850" alt="Interface principal do NexStock" />
+  <img src="docs/img/nexstock-preview.png" width="850" alt="Interface principal do NexStock" />
 </p>
 
 ## 📌 Sobre o projeto
