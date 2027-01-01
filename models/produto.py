@@ -9,8 +9,10 @@ class Produto:
         preco_custo,
         preco_venda,
         estoque_minimo,
-        validade=None
+        validade=None,
+        id=None
     ):
+        self.id = id
         self.nome = nome
         self.codigo = codigo
         self.categoria = categoria
