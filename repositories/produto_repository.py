@@ -6,6 +6,10 @@ from database.connection import conectar
 
 class ProdutoRepository:
 
+    #===============================
+    #          CADASTRAR
+    #==============================
+
     def cadastrar(self, produto):
         conexao = conectar()
 
@@ -57,6 +61,10 @@ class ProdutoRepository:
           if conexao.is_connected():
               conexao.close()
 
+    #===============================
+    #             LER
+    #==============================
+
     def listar_todos(self):
         conexao = conectar()
         
@@ -86,6 +94,10 @@ class ProdutoRepository:
             if conexao.is_connected():
                 conexao.close()
 
+
+    #===============================
+    #         ATUALIZAR
+    #==============================
     def atualizar(self, produto):
         conexao = conectar()
 
@@ -137,3 +149,36 @@ class ProdutoRepository:
 
             if conexao.is_connected():
                 conexao.close()
+
+    #===============================
+    #           APAGAR
+    #==============================
+def excluir(self, produto_id):
+    conexao = conectar()
+
+    if conexao is None:
+        return False
+
+    cursor = None
+
+    try:
+        cursor = conexao.cursor()
+
+        sql = "DELETE FROM produtos WHERE id = %s"
+
+        cursor.execute(sql, (produto_id,))
+        conexao.commit()
+
+        return cursor.rowcount > 0
+
+    except Exception as erro:
+        conexao.rollback()
+        print(f"Erro ao excluir produto: {erro}")
+        return False
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        if conexao.is_connected():
+            conexao.close()

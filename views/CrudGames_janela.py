@@ -2,6 +2,9 @@
 import tkinter as tk
 from tkinter import messagebox
 
+from models.produto import Produto
+from repositories.produto_repository import ProdutoRepository
+
 
 # ==========================================
 # STOCKMANAGER - CONTROLE DE ESTOQUE
@@ -29,6 +32,7 @@ class JanelaEstoque:
         self.root.configure(bg=BLACK)
 
         self.entries = {}
+        self.produto_repository = ProdutoRepository()
 
         self._build_layout()
 
@@ -38,7 +42,6 @@ class JanelaEstoque:
 
     def _build_layout(self):
 
-        # Painel lateral
         sidebar = tk.Frame(
             self.root,
             bg=DARK,
@@ -72,7 +75,6 @@ class JanelaEstoque:
             font=("Segoe UI", 9, "bold")
         ).pack()
 
-        # Menu lateral
         menu = tk.Frame(sidebar, bg=DARK)
         menu.pack(fill="x", padx=20, pady=(55, 0))
 
@@ -90,11 +92,9 @@ class JanelaEstoque:
             font=("Segoe UI", 8)
         ).pack(side="bottom", pady=25)
 
-        # Painel principal
         main = tk.Frame(self.root, bg=BLACK)
         main.pack(side="right", fill="both", expand=True)
 
-        # Cabeçalho
         header = tk.Frame(main, bg=BLACK)
         header.pack(fill="x", padx=40, pady=(30, 10))
 
@@ -123,11 +123,8 @@ class JanelaEstoque:
         self._stat_card(stats, "SAÍDAS", "0")
         self._stat_card(stats, "ESTOQUE BAIXO", "0")
 
-        # Área de cadastro
-        form_container = tk.Frame(
-            main,
-            bg=PANEL
-        )
+        # Formulário
+        form_container = tk.Frame(main, bg=PANEL)
 
         form_container.pack(
             fill="x",
@@ -220,6 +217,7 @@ class JanelaEstoque:
 
         # Resultados
         results_frame = tk.Frame(main, bg=BLACK)
+
         results_frame.pack(
             fill="both",
             expand=True,
@@ -252,8 +250,7 @@ class JanelaEstoque:
         self._show_message(
             "Bem-vindo ao StockManager!\n\n"
             "Sistema de controle de estoque para mercados.\n\n"
-            "Cadastre seus produtos utilizando o formulário acima.\n"
-            "As operações serão conectadas ao MySQL nas próximas etapas."
+            "Cadastre seus produtos utilizando o formulário."
         )
 
     # ==========================================
@@ -307,7 +304,7 @@ class JanelaEstoque:
 
     def _button(self, parent, text, command):
 
-        btn = tk.Button(
+        tk.Button(
             parent,
             text=text,
             command=command,
@@ -321,12 +318,10 @@ class JanelaEstoque:
             cursor="hand2",
             padx=18,
             pady=10
-        )
-
-        btn.pack(side="left", padx=(0, 10))
+        ).pack(side="left", padx=(0, 10))
 
     # ==========================================
-    # DADOS DO FORMULÁRIO
+    # DADOS E MENSAGENS
     # ==========================================
 
     def _values(self):
@@ -343,51 +338,180 @@ class JanelaEstoque:
         self.output.insert("1.0", message)
         self.output.configure(state="disabled")
 
+    def _limpar_formulario(self):
+
+        for entry in self.entries.values():
+            entry.delete(0, tk.END)
+
     # ==========================================
-    # AÇÕES TEMPORÁRIAS
+    # CREATE - CADASTRAR PRODUTO
     # ==========================================
 
     def add_placeholder(self):
 
         values = self._values()
 
-        if not values["nome"] or not values["quantidade"]:
+        obrigatorios = [
+            "nome",
+            "codigo",
+            "categoria",
+            "quantidade",
+            "preco_custo",
+            "preco_venda",
+            "estoque_minimo"
+        ]
+
+        if any(not values[campo] for campo in obrigatorios):
             messagebox.showwarning(
                 "Campos obrigatórios",
-                "Informe o nome e a quantidade do produto."
+                "Preencha todos os campos obrigatórios."
             )
             return
 
-        self._show_message(
-            "PRODUTO PREPARADO PARA CADASTRO\n\n"
-            f"Nome: {values['nome']}\n"
-            f"Código: {values['codigo']}\n"
-            f"Categoria: {values['categoria']}\n"
-            f"Quantidade: {values['quantidade']}\n"
-            f"Preço de custo: {values['preco_custo']}\n"
-            f"Preço de venda: {values['preco_venda']}\n"
-            f"Estoque mínimo: {values['estoque_minimo']}\n"
-            f"Validade: {values['validade']}\n\n"
-            "Próxima etapa: salvar no MySQL."
-        )
+        try:
+
+            produto = Produto(
+                nome=values["nome"],
+                codigo=values["codigo"],
+                categoria=values["categoria"],
+                quantidade=int(values["quantidade"]),
+                preco_custo=float(values["preco_custo"]),
+                preco_venda=float(values["preco_venda"]),
+                estoque_minimo=int(values["estoque_minimo"]),
+                validade=values["validade"] or None
+            )
+
+            resultado = self.produto_repository.cadastrar(produto)
+
+            if resultado:
+
+                messagebox.showinfo(
+                    "Sucesso",
+                    "Produto cadastrado com sucesso!"
+                )
+
+                self._show_message(
+                    "PRODUTO CADASTRADO COM SUCESSO!\n\n"
+                    f"Nome: {produto.nome}\n"
+                    f"Código: {produto.codigo}\n"
+                    f"Categoria: {produto.categoria}\n"
+                    f"Quantidade: {produto.quantidade}"
+                )
+
+                self._limpar_formulario()
+
+            else:
+
+                messagebox.showerror(
+                    "Erro",
+                    "Não foi possível cadastrar o produto."
+                )
+
+        except ValueError:
+
+            messagebox.showerror(
+                "Dados inválidos",
+                "Verifique os campos numéricos."
+            )
+
+        except Exception as erro:
+
+            messagebox.showerror(
+                "Erro",
+                f"Erro ao cadastrar produto: {erro}"
+            )
+
+    # ==========================================
+    # READ - CONSULTAR PRODUTOS
+    # ==========================================
 
     def search_placeholder(self):
 
-        values = self._values()
+        produtos = self.produto_repository.listar_todos()
 
-        self._show_message(
-            "CONSULTA DE PRODUTOS\n\n"
-            f"Produto pesquisado: {values['nome'] or 'Nenhum'}\n\n"
-            "A consulta será conectada ao banco de dados."
-        )
+        if not produtos:
+            self._show_message(
+                "Nenhum produto encontrado ou não foi possível consultar o banco."
+            )
+            return
+
+        mensagem = "PRODUTOS CADASTRADOS\n\n"
+
+        for produto in produtos:
+
+            mensagem += (
+                f"ID: {produto['id']}\n"
+                f"Nome: {produto['nome']}\n"
+                f"Código: {produto['codigo']}\n"
+                f"Categoria: {produto['categoria']}\n"
+                f"Quantidade: {produto['quantidade']}\n"
+                f"Preço de venda: R$ {produto['preco_venda']}\n"
+                "----------------------------------\n"
+            )
+
+        self._show_message(mensagem)
+
+    # ==========================================
+    # DELETE - EXCLUIR PRODUTO
+    # ==========================================
 
     def delete_placeholder(self):
 
-        self._show_message(
-            "EXCLUSÃO DE PRODUTO\n\n"
-            "A exclusão será implementada com confirmação "
-            "e con'exão ao MySQL."
+        values = self._values()
+        codigo = values["codigo"]
+
+        if not codigo:
+            messagebox.showwarning(
+                "Código obrigatório",
+                "Informe o código do produto que deseja excluir."
+            )
+            return
+
+        produtos = self.produto_repository.listar_todos()
+
+        produto = next(
+            (p for p in produtos if p["codigo"] == codigo),
+            None
         )
+
+        if produto is None:
+            messagebox.showwarning(
+                "Produto não encontrado",
+                "Não existe produto com esse código."
+            )
+            return
+
+        confirmar = messagebox.askyesno(
+            "Confirmar exclusão",
+            f"Deseja excluir o produto {produto['nome']}?"
+        )
+
+        if not confirmar:
+            return
+
+        resultado = self.produto_repository.excluir(produto["id"])
+
+        if resultado:
+
+            messagebox.showinfo(
+                "Sucesso",
+                "Produto excluído com sucesso!"
+            )
+
+            self._show_message(
+                f"PRODUTO EXCLUÍDO\n\n"
+                f"Nome: {produto['nome']}\n"
+                f"Código: {produto['codigo']}"
+            )
+
+            self._limpar_formulario()
+
+        else:
+
+            messagebox.showerror(
+                "Erro",
+                "Não foi possível excluir o produto."
+            )
 
 
 # ==========================================
