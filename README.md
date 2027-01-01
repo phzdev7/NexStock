@@ -8,7 +8,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.15-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
+  <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql" />
   <img src="https://img.shields.io/badge/Interface-Tkinter-22C55E?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Status-Em%20desenvolvimento-yellow?style=for-the-badge" />
 </p>
@@ -32,10 +32,12 @@ O projeto também tem como propósito aplicar conceitos de programação orienta
 ## 🚀 Funcionalidades
 
 ### Gerenciamento de produtos
-- [x] Cadastro inicial de produtos.
-- [ ] Consulta de produtos.
-- [ ] Edição de informações.
-- [ ] Exclusão de produtos.
+- [x] Cadastro de produtos integrado ao MySQL.
+- [x] Consulta de produtos no repositório.
+- [x] Exclusão de produtos no repositório.
+- [x] Integração inicial da interface com o banco de dados.
+- [ ] Consulta de produtos pela interface.
+- [ ] Edição de informações pela interface.
 
 ### Controle de estoque
 - [ ] Gerenciamento de quantidades.
@@ -162,11 +164,12 @@ O arquivo `.env` está incluído no `.gitignore` e não deve ser enviado ao GitH
 - [x] Estrutura inicial do projeto.
 - [x] Configuração da conexão com MySQL.
 - [x] Modelo de produto.
-- [x] Implementação inicial do cadastro de produtos.
-- [ ] Consulta de produtos.
-- [ ] Atualização de produtos.
-- [ ] Exclusão de produtos.
-- [ ] Integração completa com a interface gráfica.
+- [x] Implementação do cadastro de produtos.
+- [x] Integração inicial da interface com o banco de dados.
+- [x] Consulta de produtos no repositório.
+- [x] Exclusão de produtos no repositório.
+- [ ] Consulta e exclusão integradas à interface.
+- [ ] Atualização de produtos pela interface.
 - [ ] Controle de entradas e saídas.
 - [ ] Dashboard com indicadores.
 - [ ] Relatórios de estoque.
@@ -181,10 +184,4 @@ Estudante de programação interessado em desenvolvimento de software, Python, i
   <a href="https://github.com/phzdev7">
     <img src="https://img.shields.io/badge/GitHub-phzdev7-181717?style=for-the-badge&logo=github" />
   </a>
-</p>
-
----
-
-<p align="center">
-  Desenvolvido por Paulo Henrique | NexStock
 </p>
